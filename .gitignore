@@ -1,0 +1,16 @@
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Working artifacts & media outputs
+work/
+*.mp4
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a

@@ -1,0 +1,11 @@
+yt-dlp
+faster-whisper
+edge-tts
+pydub
+tqdm
+librosa
+numpy
+soundfile
+anthropic
+google-genai
+audioop-lts; python_version >= "3.13"
