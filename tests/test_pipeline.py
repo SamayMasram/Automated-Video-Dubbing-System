@@ -437,16 +437,14 @@ def test_tts_pick_voice_and_synthesize_cache(tmp_path: Path):
     import numpy as np
     import tts
 
-    with (
-        patch("tts.librosa.load", return_value=(np.zeros(16000), 16000), create=True),
-        patch("tts.librosa.pyin", return_value=(np.array([120.0, np.nan, 130.0]), None, None), create=True),
-    ):
+    fake_librosa = MagicMock()
+    fake_librosa.load.return_value = (np.zeros(16000), 16000)
+    fake_librosa.pyin.return_value = (np.array([120.0, np.nan, 130.0]), None, None)
+    with patch.dict(sys.modules, {"librosa": fake_librosa}):
         assert tts.pick_voice(tmp_path / "a.wav", 10.0, n=2) == tts.MALE
 
-    with (
-        patch("tts.librosa.load", return_value=(np.zeros(16000), 16000), create=True),
-        patch("tts.librosa.pyin", return_value=(np.array([210.0, 220.0]), None, None), create=True),
-    ):
+    fake_librosa.pyin.return_value = (np.array([210.0, 220.0]), None, None)
+    with patch.dict(sys.modules, {"librosa": fake_librosa}):
         assert tts.pick_voice(tmp_path / "a.wav", 10.0, n=2) == tts.FEMALE
 
     tts_dir = tmp_path / "tts"

@@ -8,4 +8,6 @@ numpy
 soundfile
 anthropic
 google-genai
+google-generativeai
+requests
 audioop-lts; python_version >= "3.13"

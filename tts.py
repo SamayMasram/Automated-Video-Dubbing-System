@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 import edge_tts
-import librosa
 import numpy as np
 from tqdm import tqdm
 
@@ -18,6 +17,8 @@ def pick_voice(wav: Path, duration: float, n: int = 5) -> str:
     """Estimate speaker median F0 across sample windows and pick a male or female neural voice."""
     if duration <= 0:
         return MALE
+
+    import librosa
 
     f0s: list[float] = []
     win_dur = min(30.0, max(1.0, duration / max(1, n)))
