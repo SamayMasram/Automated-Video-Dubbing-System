@@ -180,6 +180,9 @@ def transcribe(
 
     from faster_whisper import WhisperModel
 
+    if device == "auto":
+        device = "cpu"
+
     compute = _resolve_compute_type(device)
     model = WhisperModel(model_size, device=device, compute_type=compute)
     segs, info = model.transcribe(

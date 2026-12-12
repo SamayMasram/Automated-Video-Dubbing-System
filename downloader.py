@@ -72,7 +72,7 @@ def download(
             cmd = [
                 "yt-dlp",
                 "-f",
-                "bv*+ba/b",
+                "137+140/bv*+ba/b",
                 "--merge-output-format",
                 "mp4",
                 "-o",
